@@ -45,7 +45,7 @@ Building blocks the orchestrators use for generation: prompts, character definit
 | | Scope |
 |---|---|
 | [**go-prompt-kit**](https://github.com/shouni/go-prompt-kit) | Prompt management, and turning Markdown / JSON responses into HTML |
-| [**genai-kit**](https://github.com/shouni/genai-kit) | Text, image, music and video generation with call guards. Reference images are `gs://`, resolved by the model side |
+| [**genai-kit**](https://github.com/shouni/genai-kit) | Text, image and music generation with call guards. Reference images are `gs://`, resolved by the model side |
 | [**go-character-kit**](https://github.com/shouni/go-character-kit) | Loading and validating character definitions only |
 | [**go-voicevox**](https://github.com/shouni/go-voicevox) | `[]ScriptLine` → one joined WAV. The caller decides where it is stored |
 
@@ -56,8 +56,8 @@ The layer that owns how the steps are assembled. Storage and notification are th
 | | Scope |
 |---|---|
 | [**go-comic-kit**](https://github.com/shouni/go-comic-kit) | Builds comics step by step while keeping characters consistent |
-| [**go-veo-orchestrator**](https://github.com/shouni/go-veo-orchestrator) | Structures a song's composition sheet into video cuts and hands them to Veo |
-| [**go-review-kit**](https://github.com/shouni/go-review-kit) | Git diff → AI review → publish → notify as one pipeline |
+| [**go-veo-orchestrator**](https://github.com/shouni/go-veo-orchestrator) (archived) | Structures a song's composition sheet into video cuts and hands them to Veo |
+| [**go-review-kit**](https://github.com/shouni/go-review-kit) (archived) | Git diff → AI review → publish → notify as one pipeline |
 
 ---
 
@@ -68,10 +68,10 @@ all of it lives in `gcp-kit/auth`.
 
 | | What it does | Key design point |
 |---|---|---|
-| [**ap-mv**](https://github.com/shouni/ap-mv) | Generates music videos with Veo from a composition sheet | **Generates one cut at a time and the worker resubmits itself**, getting past Cloud Tasks' time limit and resuming midway |
+| [**ap-mv**](https://github.com/shouni/ap-mv) (archived) | Generates music videos with Veo from a composition sheet | **Generates one cut at a time and the worker resubmits itself**, getting past Cloud Tasks' time limit and resuming midway |
 | [**ap-story**](https://github.com/shouni/ap-story) | Generates chapters, storyboards, panels and pages from a manuscript | **Script gate**: no image generation before the panel count is known |
 | [**ap-voice**](https://github.com/shouni/ap-voice) | Turns articles and documents into narration with chosen speakers | Script and audio are separate steps, so **synthesis can be redone without regenerating** |
-| [**adk-review**](https://github.com/shouni/adk-review) | Has an AI agent review a Git diff | Three read-only tools let it **look outside the diff on its own**. Stops by count, not time |
+| [**adk-review**](https://github.com/shouni/adk-review) (archived) | Has an AI agent review a Git diff | Three read-only tools let it **look outside the diff on its own**. Stops by count, not time |
 | [**ap-music-poc**](https://github.com/shouni/ap-music-poc) (archived) | Music generation with Lyria (PoC) | Quality control simplified so the async skeleton is readable. Frozen for reference |
 
 ### 🔌 MCP servers
