@@ -35,18 +35,19 @@ The layer with no AI at all. Usable as is by applications that generate nothing.
 | [**go-remote-io**](https://github.com/shouni/go-remote-io) | GCS / S3 / local behind a single `Open(ctx, path)`. Where artifacts are stored |
 | [**go-web-reader**](https://github.com/shouni/go-web-reader) | Reads `https://` / `gs://` / `s3://` through one entry point. Where sources are fetched |
 | [**audio**](https://github.com/shouni/audio) | Audio binaries and Japanese readings only |
-| [**go-job-kit**](https://github.com/shouni/go-job-kit) | Submitting, recording and listing jobs. Stays out of the artifacts' domain |
+| [**go-job-kit**](https://github.com/shouni/go-job-kit) (archived) | Submitting, recording and listing jobs on object storage. Job status now lives in Firestore through `gcp-kit/jobstatus` |
 | [**go-notify**](https://github.com/shouni/go-notify) | Only delivering results to people. No CLI |
 
 ### 🤖 AI abstraction libraries
 
-Building blocks the orchestrators use for generation: prompts, character definitions, and the clients for Vertex AI and VOICEVOX. Only genai-kit imports the `genai` SDK.
+Building blocks the orchestrators use for generation: prompts, character definitions, and the clients for Vertex AI and VOICEVOX. Only genai-kit and go-video-kit import the `genai` SDK.
 
 | | Scope |
 |---|---|
 | [**go-prompt-kit**](https://github.com/shouni/go-prompt-kit) | Prompt management, and turning Markdown / JSON responses into HTML |
 | [**genai-kit**](https://github.com/shouni/genai-kit) | Text, image and music generation with call guards. Reference images are `gs://`, resolved by the model side |
-| [**go-character-kit**](https://github.com/shouni/go-character-kit) | Loading and validating character definitions only |
+| [**go-character-kit**](https://github.com/shouni/go-character-kit) | Loading and validating character definitions only. A shared roster reloads without a restart |
+| [**go-video-kit**](https://github.com/shouni/go-video-kit) | Video generation with Gemini Omni on Vertex AI as a chain of short cuts. Writes no prompts, stores nothing |
 | [**go-voicevox**](https://github.com/shouni/go-voicevox) | `[]ScriptLine` → one joined WAV. The caller decides where it is stored |
 
 ### 🎨 Generation orchestrators
@@ -56,7 +57,7 @@ The layer that owns how the steps are assembled. Storage and notification are th
 | | Scope |
 |---|---|
 | [**go-comic-kit**](https://github.com/shouni/go-comic-kit) | Builds comics step by step while keeping characters consistent |
-| [**go-veo-orchestrator**](https://github.com/shouni/go-veo-orchestrator) (archived) | Structures a song's composition sheet into video cuts and hands them to Veo |
+| [**go-veo-orchestrator**](https://github.com/shouni/go-veo-orchestrator) (archived) | Structures a song's composition sheet into video cuts and hands them to Veo. Video generation continues in go-video-kit |
 | [**go-review-kit**](https://github.com/shouni/go-review-kit) (archived) | Git diff → AI review → publish → notify as one pipeline |
 
 ---
