@@ -42,7 +42,7 @@ AI の話を一切含まない層。生成系以外のアプリケーション�
 | | 担当範囲 |
 |---|---|
 | [**go-prompt-kit**](https://github.com/shouni/go-prompt-kit) | プロンプト管理と、レスポンスの Markdown / JSON → HTML 化 |
-| [**genai-kit**](https://github.com/shouni/genai-kit) | テキスト・画像・音楽・動画の生成と呼び出しガード。参照画像は `gs://` をモデル側に解決させる |
+| [**genai-kit**](https://github.com/shouni/genai-kit) | テキスト・画像・音楽の生成と呼び出しガード。参照画像は `gs://` をモデル側に解決させる |
 | [**go-character-kit**](https://github.com/shouni/go-character-kit) | キャラクター定義の読み込みと検証だけ |
 | [**go-voicevox**](https://github.com/shouni/go-voicevox) | `[]ScriptLine` → 結合済み WAV。保存先は呼び出し側が決める |
 
@@ -53,8 +53,8 @@ AI の話を一切含まない層。生成系以外のアプリケーション�
 | | 担当範囲 |
 |---|---|
 | [**go-comic-kit**](https://github.com/shouni/go-comic-kit) | キャラクターの一貫性を保ったまま、漫画を工程単位で組み立てる |
-| [**go-veo-orchestrator**](https://github.com/shouni/go-veo-orchestrator) | 楽曲構成書から動画カット列を構造化し、Veo へ渡す |
-| [**go-review-kit**](https://github.com/shouni/go-review-kit) | Git 差分 → AI レビュー → 公開 → 通知を 1 本のパイプラインに |
+| [**go-veo-orchestrator**](https://github.com/shouni/go-veo-orchestrator)（アーカイブ） | 楽曲構成書から動画カット列を構造化し、Veo へ渡す |
+| [**go-review-kit**](https://github.com/shouni/go-review-kit)（アーカイブ） | Git 差分 → AI レビュー → 公開 → 通知を 1 本のパイプラインに |
 
 ---
 
@@ -65,10 +65,10 @@ Cloud Run / Cloud Tasks 上で動く成果物。認証・セッション・CSRF�
 
 | | 何をするか | 設計の要点 |
 |---|---|---|
-| [**ap-mv**](https://github.com/shouni/ap-mv) | 楽曲構成書から Veo でミュージックビデオを生成 | **カット 1 本ずつ生成し、ワーカーが自分で投げ直す**。Cloud Tasks の時間上限を越え、途中から再開できる |
+| [**ap-mv**](https://github.com/shouni/ap-mv)（アーカイブ） | 楽曲構成書から Veo でミュージックビデオを生成 | **カット 1 本ずつ生成し、ワーカーが自分で投げ直す**。Cloud Tasks の時間上限を越え、途中から再開できる |
 | [**ap-story**](https://github.com/shouni/ap-story) | 原稿から章立て・ネーム・パネル・ページを生成 | **台本ゲート**。コマ数が分かる前に画像生成を始めない |
 | [**ap-voice**](https://github.com/shouni/ap-voice) | 記事や文書を話者指定のナレーション音声へ | 台本と音声を別工程に。**生成をやり直さず合成だけかけ直せる** |
-| [**adk-review**](https://github.com/shouni/adk-review) | Git 差分を AI エージェントにレビューさせる | 読み取り専用ツール 3 種で**差分の外を自分で調べる**。打ち切りは時間ではなく回数 |
+| [**adk-review**](https://github.com/shouni/adk-review)（アーカイブ） | Git 差分を AI エージェントにレビューさせる | 読み取り専用ツール 3 種で**差分の外を自分で調べる**。打ち切りは時間ではなく回数 |
 | [**ap-music-poc**](https://github.com/shouni/ap-music-poc)（アーカイブ） | Lyria による音楽生成（PoC） | 品質制御を簡略化し、非同期化の骨格が読めることを優先した構成。参照用に凍結しています |
 
 ### 🔌 MCP サーバー
