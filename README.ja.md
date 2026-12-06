@@ -32,18 +32,19 @@ AI の話を一切含まない層。生成系以外のアプリケーション�
 | [**go-remote-io**](https://github.com/shouni/go-remote-io) | GCS / S3 / ローカルを `Open(ctx, path)` 一本に。成果物の置き場 |
 | [**go-web-reader**](https://github.com/shouni/go-web-reader) | `https://` / `gs://` / `s3://` を同じ入口で読む。素材の取得 |
 | [**audio**](https://github.com/shouni/audio) | 音声バイナリと日本語の読みだけ |
-| [**go-job-kit**](https://github.com/shouni/go-job-kit) | 投入・記録・一覧。成果物のドメインには踏み込まない |
+| [**go-job-kit**](https://github.com/shouni/go-job-kit)（アーカイブ） | オブジェクトストレージ上での投入・記録・一覧。ジョブの状態はいま `gcp-kit/jobstatus` で Firestore に置く |
 | [**go-notify**](https://github.com/shouni/go-notify) | 実行結果を人へ届ける部分だけ。CLI を持たない |
 
 ### 🤖 AI 抽象化ライブラリ
 
-生成のためにオーケストレーターが使う部品の層。プロンプト、キャラクター定義、Vertex AI と VOICEVOX のクライアント。`genai` SDK を import するのは genai-kit だけ。
+生成のためにオーケストレーターが使う部品の層。プロンプト、キャラクター定義、Vertex AI と VOICEVOX のクライアント。`genai` SDK を import するのは genai-kit と go-video-kit だけ。
 
 | | 担当範囲 |
 |---|---|
 | [**go-prompt-kit**](https://github.com/shouni/go-prompt-kit) | プロンプト管理と、レスポンスの Markdown / JSON → HTML 化 |
 | [**genai-kit**](https://github.com/shouni/genai-kit) | テキスト・画像・音楽の生成と呼び出しガード。参照画像は `gs://` をモデル側に解決させる |
-| [**go-character-kit**](https://github.com/shouni/go-character-kit) | キャラクター定義の読み込みと検証だけ |
+| [**go-character-kit**](https://github.com/shouni/go-character-kit) | キャラクター定義の読み込みと検証だけ。共有の名簿は再起動なしで読み直す |
+| [**go-video-kit**](https://github.com/shouni/go-video-kit) | Vertex AI の Gemini Omni で、短いカットの連なりとして動画を生成する。プロンプトは書かず、保存もしない |
 | [**go-voicevox**](https://github.com/shouni/go-voicevox) | `[]ScriptLine` → 結合済み WAV。保存先は呼び出し側が決める |
 
 ### 🎨 生成オーケストレーター
@@ -53,7 +54,7 @@ AI の話を一切含まない層。生成系以外のアプリケーション�
 | | 担当範囲 |
 |---|---|
 | [**go-comic-kit**](https://github.com/shouni/go-comic-kit) | キャラクターの一貫性を保ったまま、漫画を工程単位で組み立てる |
-| [**go-veo-orchestrator**](https://github.com/shouni/go-veo-orchestrator)（アーカイブ） | 楽曲構成書から動画カット列を構造化し、Veo へ渡す |
+| [**go-veo-orchestrator**](https://github.com/shouni/go-veo-orchestrator)（アーカイブ） | 楽曲構成書から動画カット列を構造化し、Veo へ渡す。動画生成は go-video-kit が引き継ぐ |
 | [**go-review-kit**](https://github.com/shouni/go-review-kit)（アーカイブ） | Git 差分 → AI レビュー → 公開 → 通知を 1 本のパイプラインに |
 
 ---
