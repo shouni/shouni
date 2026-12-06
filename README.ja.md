@@ -2,14 +2,14 @@
 
 [English](README.md) | 日本語
 
-**公開 Go ライブラリ 17 本**と、それらを統合して **Cloud Run + Cloud Tasks** 上で動く
+**公開 Go ライブラリ 15 本**と、それらを統合して **Cloud Run + Cloud Tasks** 上で動く
 生成系アプリケーション群を個人で作っています。
 
 作っているものより、**境界の引き方**を残すことに時間を使っています。どのライブラリが何を
 引き受けないか、なぜその層に置いたか、どの案を採らなかったか——1 つのリポジトリの中だけを
 見ていては書けないことは、すべて [**public-docs**](https://github.com/shouni/public-docs) にまとめてあります。
 
-* 🗺️ [**ライブラリリファレンス**](https://github.com/shouni/public-docs/blob/main/docs/libraries.md) — 17 本の境界の地図（担当範囲・隣との線引き・層の位置）
+* 🗺️ [**ライブラリリファレンス**](https://github.com/shouni/public-docs/blob/main/docs/libraries.md) — 15 本の境界の地図（担当範囲・隣との線引き・層の位置）
 * 🚀 [**アプリケーションリファレンス**](https://github.com/shouni/public-docs/blob/main/docs/applications.md) — 各アプリがどこまで自分で持ち、どこから委譲しているか
 * 📐 [**規約**](https://github.com/shouni/public-docs#documents) — URL 命名・ワーカー・README の、リポジトリ横断の決まり
 * 📝 [**Zenn @snknsk**](https://zenn.dev/snknsk) — 設計判断の記録
@@ -29,8 +29,8 @@ AI の話を一切含まない層。生成系以外のアプリケーション�
 | [**go-serve-kit**](https://github.com/shouni/go-serve-kit) | 応答を返す側の定型（防御的ヘッダー・表現の出し分け・役割の宣言）。サーバーは持たない |
 | [**gcp-kit**](https://github.com/shouni/gcp-kit) | Cloud Run の Web と Cloud Tasks のワーカー。`worker.Lifecycle` がジョブの一生の順序を持つ |
 | [**go-http-kit**](https://github.com/shouni/go-http-kit) | SSRF 対策と指数バックオフを組み込んだ `net/http` 互換クライアント |
-| [**go-remote-io**](https://github.com/shouni/go-remote-io) | GCS / S3 / ローカルを `Open(ctx, path)` 一本に。成果物の置き場 |
-| [**go-web-reader**](https://github.com/shouni/go-web-reader) | `https://` / `gs://` / `s3://` を同じ入口で読む。素材の取得 |
+| [**go-remote-io**](https://github.com/shouni/go-remote-io) | GCS / ローカルを `Open(ctx, path)` 一本に。成果物の置き場 |
+| [**go-web-reader**](https://github.com/shouni/go-web-reader) | `https://` / `gs://` を同じ入口で読む。素材の取得 |
 | [**audio**](https://github.com/shouni/audio) | 音声バイナリと日本語の読みだけ |
 | [**go-job-kit**](https://github.com/shouni/go-job-kit)（アーカイブ） | オブジェクトストレージ上での投入・記録・一覧。ジョブの状態はいま `gcp-kit/jobstatus` で Firestore に置く |
 | [**go-notify**](https://github.com/shouni/go-notify) | 実行結果を人へ届ける部分だけ。CLI を持たない |
@@ -76,7 +76,7 @@ Cloud Run / Cloud Tasks 上で動く成果物。認証・セッション・CSRF�
 
 | | |
 |---|---|
-| **ap-mcp**（非公開） | 5 サービスのツールを 1 エンドポイントへ集約するゲートウェイ。説明文は Go のリテラルではなく `{service}/{tool}.md`、annotations は推測ではなく宣言、**confirm ゲートはプレビューそのもの**（設計は [applications.md](https://github.com/shouni/public-docs/blob/main/docs/applications.md)） |
+| **ap-mcp**（非公開） | 4 サービスのツールを 1 エンドポイントへ集約するゲートウェイ。説明文は Go のリテラルではなく `{service}/{tool}.md`、annotations は推測ではなく宣言、**confirm ゲートはプレビューそのもの**（設計は [applications.md](https://github.com/shouni/public-docs/blob/main/docs/applications.md)） |
 | [**ap-mcp-slack**](https://github.com/shouni/ap-mcp-slack) | サーバーを建てずに stdio で動く Slack の MCP。認証情報に応じてツールの登録自体が変わる |
 
 ### 🐍 Python のツール
@@ -103,7 +103,7 @@ Cloud Run に乗せず、手元で単体で動かすもの。映像と音の解�
 | [NetArmor「凡事徹底」の 4 つの柱](https://zenn.dev/snknsk/articles/netarmor-four-pillars) | SSRF 対策を最下層に置いた理由 |
 | [AI の誤読を許さない](https://zenn.dev/snknsk/articles/go-kagome-prompt-defense) | プロンプトを安全な「読み形式」へトランスパイルする |
 
-全 17 本は [zenn.dev/snknsk](https://zenn.dev/snknsk) にあります。
+全 23 本は [zenn.dev/snknsk](https://zenn.dev/snknsk) にあります。
 
 ---
 

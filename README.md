@@ -2,7 +2,7 @@
 
 English | [日本語](README.ja.md)
 
-I build **17 public Go libraries** on my own, and the generative applications that combine them on
+I build **15 public Go libraries** on my own, and the generative applications that combine them on
 **Cloud Run + Cloud Tasks**. On the side, I run an AI music project, **Digital Armor Style**, whose music videos
 are drawn from the audio by code.
 
@@ -10,7 +10,7 @@ I spend more time recording **where the boundaries are drawn** than on what I bu
 take on, why it sits on that layer, which options were rejected. Everything that cannot be written from inside a
 single repository is collected in [**public-docs**](https://github.com/shouni/public-docs).
 
-* 🗺️ [**Library reference**](https://github.com/shouni/public-docs/blob/main/docs/libraries.md) — a map of the 17 libraries' boundaries (scope, lines with neighbours, layer)
+* 🗺️ [**Library reference**](https://github.com/shouni/public-docs/blob/main/docs/libraries.md) — a map of the 15 libraries' boundaries (scope, lines with neighbours, layer)
 * 🚀 [**Application reference**](https://github.com/shouni/public-docs/blob/main/docs/applications.md) — what each app keeps and what it delegates
 * 📐 [**Conventions**](https://github.com/shouni/public-docs#documents) — cross-repository rules for URL naming, workers and READMEs
 * 📝 [**Zenn @snknsk**](https://zenn.dev/snknsk) — records of design decisions
@@ -32,8 +32,8 @@ The layer with no AI at all. Usable as is by applications that generate nothing.
 | [**go-serve-kit**](https://github.com/shouni/go-serve-kit) | The routine of answering requests (defensive headers, content negotiation, role declaration). No server of its own |
 | [**gcp-kit**](https://github.com/shouni/gcp-kit) | Cloud Run web and Cloud Tasks workers. `worker.Lifecycle` owns the order of a job's life |
 | [**go-http-kit**](https://github.com/shouni/go-http-kit) | A `net/http`-compatible client with SSRF protection and exponential backoff built in |
-| [**go-remote-io**](https://github.com/shouni/go-remote-io) | GCS / S3 / local behind a single `Open(ctx, path)`. Where artifacts are stored |
-| [**go-web-reader**](https://github.com/shouni/go-web-reader) | Reads `https://` / `gs://` / `s3://` through one entry point. Where sources are fetched |
+| [**go-remote-io**](https://github.com/shouni/go-remote-io) | GCS / local behind a single `Open(ctx, path)`. Where artifacts are stored |
+| [**go-web-reader**](https://github.com/shouni/go-web-reader) | Reads `https://` / `gs://` through one entry point. Where sources are fetched |
 | [**audio**](https://github.com/shouni/audio) | Audio binaries and Japanese readings only |
 | [**go-job-kit**](https://github.com/shouni/go-job-kit) (archived) | Submitting, recording and listing jobs on object storage. Job status now lives in Firestore through `gcp-kit/jobstatus` |
 | [**go-notify**](https://github.com/shouni/go-notify) | Only delivering results to people. No CLI |
@@ -79,7 +79,7 @@ all of it lives in `gcp-kit/auth`.
 
 | | |
 |---|---|
-| **ap-mcp** (private) | A gateway that gathers five services' tools behind one endpoint. Descriptions live in `{service}/{tool}.md` rather than Go literals, annotations are declared rather than guessed, and **the confirm gate is the preview itself** (design in [applications.md](https://github.com/shouni/public-docs/blob/main/docs/applications.md)) |
+| **ap-mcp** (private) | A gateway that gathers four services' tools behind one endpoint. Descriptions live in `{service}/{tool}.md` rather than Go literals, annotations are declared rather than guessed, and **the confirm gate is the preview itself** (design in [applications.md](https://github.com/shouni/public-docs/blob/main/docs/applications.md)) |
 | [**ap-mcp-slack**](https://github.com/shouni/ap-mcp-slack) | A Slack MCP that runs over stdio with no server. Which tools get registered changes with the credentials |
 
 ### 🐍 Python tools
@@ -106,7 +106,7 @@ Run locally on their own, not on Cloud Run. The existing assets for video and au
 | [The four pillars of NetArmor](https://zenn.dev/snknsk/articles/netarmor-four-pillars) | Why SSRF protection sits on the lowest layer |
 | [No room for the AI to misread](https://zenn.dev/snknsk/articles/go-kagome-prompt-defense) | Transpiling prompts into a safe "reading" form |
 
-All 17 articles are at [zenn.dev/snknsk](https://zenn.dev/snknsk).
+All 23 articles are at [zenn.dev/snknsk](https://zenn.dev/snknsk).
 
 ---
 
