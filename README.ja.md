@@ -3,7 +3,8 @@
 [English](README.md) | 日本語
 
 **公開 Go ライブラリ 15 本**と、それらを統合して **Cloud Run + Cloud Tasks** 上で動く
-生成系アプリケーション群を個人で作っています。
+生成系アプリケーション群を個人で作っています。その傍ら、AI 音楽プロジェクト
+**Digital Armor Style** を運営していて、MV は音からコードで描いています。
 
 作っているものより、**境界の引き方**を残すことに時間を使っています。どのライブラリが何を
 引き受けないか、なぜその層に置いたか、どの案を採らなかったか——1 つのリポジトリの中だけを
@@ -29,7 +30,7 @@ AI の話を一切含まない層。生成系以外のアプリケーション�
 | [**go-serve-kit**](https://github.com/shouni/go-serve-kit) | 応答を返す側の定型（防御的ヘッダー・表現の出し分け・役割の宣言）。サーバーは持たない |
 | [**gcp-kit**](https://github.com/shouni/gcp-kit) | Cloud Run の Web と Cloud Tasks のワーカー。`worker.Lifecycle` がジョブの一生の順序を持つ |
 | [**go-http-kit**](https://github.com/shouni/go-http-kit) | SSRF 対策と指数バックオフを組み込んだ `net/http` 互換クライアント |
-| [**go-remote-io**](https://github.com/shouni/go-remote-io) | GCS / ローカルを `Open(ctx, path)` 一本に。成果物の置き場 |
+| [**go-remote-io**](https://github.com/shouni/go-remote-io) | GCS / ローカルを `Open(ctx, name)` 一本に。成果物の置き場 |
 | [**go-web-reader**](https://github.com/shouni/go-web-reader) | `https://` / `gs://` を同じ入口で読む。素材の取得 |
 | [**audio**](https://github.com/shouni/audio) | 音声バイナリと日本語の読みだけ |
 | [**go-job-kit**](https://github.com/shouni/go-job-kit)（アーカイブ） | オブジェクトストレージ上での投入・記録・一覧。ジョブの状態はいま `gcp-kit/jobstatus` で Firestore に置く |
@@ -103,7 +104,7 @@ Cloud Run に乗せず、手元で単体で動かすもの。映像と音の解�
 | [NetArmor「凡事徹底」の 4 つの柱](https://zenn.dev/snknsk/articles/netarmor-four-pillars) | SSRF 対策を最下層に置いた理由 |
 | [AI の誤読を許さない](https://zenn.dev/snknsk/articles/go-kagome-prompt-defense) | プロンプトを安全な「読み形式」へトランスパイルする |
 
-全 23 本は [zenn.dev/snknsk](https://zenn.dev/snknsk) にあります。
+ほかの記事は [zenn.dev/snknsk](https://zenn.dev/snknsk) にあります。
 
 ---
 
