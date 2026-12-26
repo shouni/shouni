@@ -15,7 +15,7 @@
 * 📐 [**規約**](https://github.com/shouni/public-docs#documents) — URL 命名・ワーカー・README の、リポジトリ横断の決まり
 * 📝 [**Zenn @snknsk**](https://zenn.dev/snknsk) — 設計判断の記録
 
-はじめて読むなら [**個人開発エコシステムの全体像**](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview) から。
+はじめて読むなら [**どのアプリも、同じ所で間違えていた**](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview) から。
 
 ---
 
@@ -88,7 +88,7 @@ Cloud Run に乗せず、手元で単体で動かすもの。映像と音の解�
 
 | 記事 | 扱っていること |
 |---|---|
-| [個人開発エコシステムの全体像](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview) | 層の関係と、ライブラリを分けた基準 |
+| [どのアプリも、同じ所で間違えていた](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview) | 設計判断とその理由、層の関係 |
 | [エージェントは「差分の外」を読む](https://zenn.dev/snknsk/articles/adk-go-agent-review-practice) | ADK for Go でレビューをエージェントループに作り直した実践 |
 | [MCP サーバーを API ラッパーで終わらせない](https://zenn.dev/snknsk/articles/mcp-server-is-not-api-wrapper) | confirm ゲートと、プレビュー専用ツールを作らない理由 |
 | [コマ数が分かる前に、画像生成を始めない](https://zenn.dev/snknsk/articles/79fa0d1bbb57e1) | 費用のために工程を二段に割る判断 |
