@@ -28,12 +28,11 @@ AI の話を一切含まない層。生成系以外のアプリケーション�
 | [**netarmor**](https://github.com/shouni/netarmor) | 外部通信の安全性だけ。AI もクラウドも知らない。`require` は空 |
 | [**go-utils**](https://github.com/shouni/go-utils) | `jobid` / `jst` / `paging` / `slogctx` / `strlist`。外部依存ゼロ・I/O に触れない・2 つ以上から使われている、が収録条件 |
 | [**go-serve-kit**](https://github.com/shouni/go-serve-kit) | 応答を返す側の定型（防御的ヘッダー・表現の出し分け・役割の宣言）。サーバーは持たない |
-| [**gcp-kit**](https://github.com/shouni/gcp-kit) | Cloud Run の Web と Cloud Tasks のワーカー。`worker.Lifecycle` がジョブの一生の順序を持つ |
+| [**gcp-kit**](https://github.com/shouni/gcp-kit) | Cloud Run の Web と Cloud Tasks のワーカー。`worker.Lifecycle` がジョブの一生の順序を持ち、`jobstatus` が進み具合を Firestore に残す |
 | [**go-http-kit**](https://github.com/shouni/go-http-kit) | SSRF 対策と指数バックオフを組み込んだ `net/http` 互換クライアント |
 | [**go-remote-io**](https://github.com/shouni/go-remote-io) | GCS / ローカルを `Open(ctx, name)` 一本に。成果物の置き場 |
 | [**go-web-reader**](https://github.com/shouni/go-web-reader) | `https://` / `gs://` を同じ入口で読む。素材の取得 |
 | [**audio**](https://github.com/shouni/audio) | 音声バイナリと日本語の読みだけ |
-| [**go-job-kit**](https://github.com/shouni/go-job-kit)（アーカイブ） | オブジェクトストレージ上での投入・記録・一覧。ジョブの状態はいま `gcp-kit/jobstatus` で Firestore に置く |
 | [**go-notify**](https://github.com/shouni/go-notify) | 実行結果を人へ届ける部分だけ。CLI を持たない |
 
 ### 🤖 AI 抽象化ライブラリ
@@ -44,7 +43,7 @@ AI の話を一切含まない層。生成系以外のアプリケーション�
 |---|---|
 | [**go-prompt-kit**](https://github.com/shouni/go-prompt-kit) | プロンプト管理と、レスポンスの Markdown / JSON → HTML 化 |
 | [**genai-kit**](https://github.com/shouni/genai-kit) | テキスト・画像・音楽の生成と呼び出しガード。参照画像は `gs://` をモデル側に解決させる |
-| [**go-character-kit**](https://github.com/shouni/go-character-kit) | キャラクター定義の読み込みと検証だけ。共有の名簿は再起動なしで読み直す |
+| [**go-character-kit**](https://github.com/shouni/go-character-kit) | キャラクター定義の読み込みと検証だけ。作品ごとの装い（looks）も持つ。共有の名簿は再起動なしで読み直す |
 | [**go-video-kit**](https://github.com/shouni/go-video-kit) | Vertex AI の Gemini Omni で、短いカットの連なりとして動画を生成する。プロンプトは書かず、保存もしない |
 | [**go-voicevox**](https://github.com/shouni/go-voicevox) | `[]ScriptLine` → 結合済み WAV。保存先は呼び出し側が決める |
 
@@ -55,8 +54,6 @@ AI の話を一切含まない層。生成系以外のアプリケーション�
 | | 担当範囲 |
 |---|---|
 | [**go-comic-kit**](https://github.com/shouni/go-comic-kit) | キャラクターの一貫性を保ったまま、漫画を工程単位で組み立てる |
-| [**go-veo-orchestrator**](https://github.com/shouni/go-veo-orchestrator)（アーカイブ） | 楽曲構成書から動画カット列を構造化し、Veo へ渡す。動画生成は go-video-kit が引き継ぐ |
-| [**go-review-kit**](https://github.com/shouni/go-review-kit)（アーカイブ） | Git 差分 → AI レビュー → 公開 → 通知を 1 本のパイプラインに |
 
 ---
 
@@ -67,18 +64,14 @@ Cloud Run / Cloud Tasks 上で動く成果物。認証・セッション・CSRF�
 
 | | 何をするか | 設計の要点 |
 |---|---|---|
-| [**ap-mv**](https://github.com/shouni/ap-mv)（アーカイブ） | 楽曲構成書から Veo でミュージックビデオを生成 | **カット 1 本ずつ生成し、ワーカーが自分で投げ直す**。Cloud Tasks の時間上限を越え、途中から再開できる |
 | [**ap-story**](https://github.com/shouni/ap-story) | 原稿から章立て・ネーム・パネル・ページを生成 | **台本ゲート**。コマ数が分かる前に画像生成を始めない |
 | [**ap-voice**](https://github.com/shouni/ap-voice) | 記事や文書を話者指定のナレーション音声へ | 台本と音声を別工程に。**生成をやり直さず合成だけかけ直せる** |
-| [**adk-review**](https://github.com/shouni/adk-review)（アーカイブ） | Git 差分を AI エージェントにレビューさせる | 読み取り専用ツール 3 種で**差分の外を自分で調べる**。打ち切りは時間ではなく回数 |
-| [**ap-music-poc**](https://github.com/shouni/ap-music-poc)（アーカイブ） | Lyria による音楽生成（PoC） | 品質制御を簡略化し、非同期化の骨格が読めることを優先した構成。参照用に凍結しています |
 
 ### 🔌 MCP サーバー
 
 | | |
 |---|---|
-| **ap-mcp**（非公開） | 4 サービスのツールを 1 エンドポイントへ集約するゲートウェイ。説明文は Go のリテラルではなく `{service}/{tool}.md`、annotations は推測ではなく宣言、**confirm ゲートはプレビューそのもの**（設計は [applications.md](https://github.com/shouni/public-docs/blob/main/docs/applications.md)） |
-| [**ap-mcp-slack**](https://github.com/shouni/ap-mcp-slack) | サーバーを建てずに stdio で動く Slack の MCP。認証情報に応じてツールの登録自体が変わる |
+| [**ap-mcp-slack**](https://github.com/shouni/ap-mcp-slack) | サーバーを建てずに stdio で動く Slack の MCP。認証情報に応じてツールの登録自体が変わる。**confirm ゲートはプレビューそのもの** |
 
 ### 🐍 Python のツール
 
