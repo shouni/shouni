@@ -90,7 +90,7 @@ Run locally on their own, not on Cloud Run. The existing assets for video and au
 
 | Article | What it covers |
 |---|---|
-| [The whole personal-development ecosystem](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview) | How the layers relate, and the criteria for splitting libraries |
+| [Every app got the same thing wrong](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview) | Design decisions with their reasons, and how the layers relate |
 | [Agents read outside the diff](https://zenn.dev/snknsk/articles/adk-go-agent-review-practice) | Rebuilding code review as an agent loop with ADK for Go |
 | [An MCP server is more than an API wrapper](https://zenn.dev/snknsk/articles/mcp-server-is-not-api-wrapper) | The confirm gate, and why there are no preview-only tools |
 | [No image generation before the panel count is known](https://zenn.dev/snknsk/articles/79fa0d1bbb57e1) | Splitting a process in two for cost |
