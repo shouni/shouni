@@ -96,6 +96,7 @@ Cloud Run に乗せず、手元で単体で動かすもの。映像と音の解�
 | [モデル名を変えるたびに、アプリをフルビルドしていた](https://zenn.dev/snknsk/articles/cloudrun-config-terraform-import) | Cloud Run の設定を Terraform へ移す |
 | [NetArmor「凡事徹底」の 4 つの柱](https://zenn.dev/snknsk/articles/netarmor-four-pillars) | SSRF 対策を最下層に置いた理由 |
 | [AI の誤読を許さない](https://zenn.dev/snknsk/articles/go-kagome-prompt-defense) | プロンプトを安全な「読み形式」へトランスパイルする |
+| [40 分の 4K ミックスを 1 日で作り直す](https://zenn.dev/snknsk/articles/night-road-4k-mix-rebuild) | 直す前に測る。描画を 2 倍速く、Mac で読める H.264 のレベル、本物の星の位置 |
 
 ほかの記事は [zenn.dev/snknsk](https://zenn.dev/snknsk) にあります。
 

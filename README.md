@@ -98,6 +98,7 @@ Run locally on their own, not on Cloud Run. The existing assets for video and au
 | [A full app build for every model name change](https://zenn.dev/snknsk/articles/cloudrun-config-terraform-import) | Moving Cloud Run settings into Terraform |
 | [The four pillars of NetArmor](https://zenn.dev/snknsk/articles/netarmor-four-pillars) | Why SSRF protection sits on the lowest layer |
 | [No room for the AI to misread](https://zenn.dev/snknsk/articles/go-kagome-prompt-defense) | Transpiling prompts into a safe "reading" form |
+| [A 40-minute 4K mix, redrawn in one day](https://zenn.dev/snknsk/articles/night-road-4k-mix-rebuild) | Measure before fixing: drawing twice as fast, an H.264 level that Macs can decode, real stars |
 
 The rest are at [zenn.dev/snknsk](https://zenn.dev/snknsk).
 
